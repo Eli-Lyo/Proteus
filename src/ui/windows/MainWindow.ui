@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proteus by Eli-Lyo (https://github.com/Eli-Lyo). GPLv3 section 7(b) and (c) terms in AUTHORS.md. -->
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>580</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string notr="true">Proteus</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>:/icons/files.svg</normaloff>:/icons/files.svg</iconset>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="mainLayout" stretch="0,0,1,0,0,0,0">
+    <property name="spacing">
+     <number>12</number>
+    </property>
+    <property name="leftMargin">
+     <number>16</number>
+    </property>
+    <property name="topMargin">
+     <number>12</number>
+    </property>
+    <property name="rightMargin">
+     <number>16</number>
+    </property>
+    <property name="bottomMargin">
+     <number>8</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="headingLayout">
+      <item>
+       <widget class="QLabel" name="titleLabel">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+          <string>File converter</string>
+        </property>
+       </widget>
+      </item>
+      <item alignment="Qt::AlignRight">
+       <widget class="QPushButton" name="languageButton">
+        <property name="minimumSize">
+         <size>
+          <width>110</width>
+          <height>28</height>
+         </size>
+        </property>
+        <property name="focusPolicy">
+         <enum>Qt::StrongFocus</enum>
+        </property>
+        <property name="toolTip">
+         <string>Change display language</string>
+        </property>
+        <property name="accessibleName">
+         <string>Display language</string>
+        </property>
+        <property name="icon">
+         <iconset>
+          <normaloff>:/icons/language.svg</normaloff>:/icons/language.svg</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>18</width>
+          <height>18</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="commandLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="QToolButton" name="addButton">
+        <property name="focusPolicy">
+         <enum>Qt::StrongFocus</enum>
+        </property>
+        <property name="toolButtonStyle">
+         <enum>Qt::ToolButtonTextBesideIcon</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="removeButton">
+        <property name="focusPolicy">
+         <enum>Qt::StrongFocus</enum>
+        </property>
+        <property name="toolButtonStyle">
+         <enum>Qt::ToolButtonTextBesideIcon</enum>
+        </property>
+        <property name="autoRaise">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="clearButton">
+        <property name="focusPolicy">
+         <enum>Qt::StrongFocus</enum>
+        </property>
+        <property name="toolButtonStyle">
+         <enum>Qt::ToolButtonTextBesideIcon</enum>
+        </property>
+        <property name="autoRaise">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="commandSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size><width>8</width><height>8</height></size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="importProgress">
+        <property name="text">
+         <string notr="true"/>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="cancelButton">
+        <property name="text">
+         <string>Cancel import</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTableView" name="fileView">
+      <property name="minimumSize">
+       <size>
+        <width>550</width>
+        <height>228</height>
+       </size>
+      </property>
+      <property name="accessibleName">
+        <string>File queue</string>
+      </property>
+      <property name="editTriggers">
+       <set>QAbstractItemView::NoEditTriggers</set>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
+      </property>
+      <property name="showGrid">
+       <bool>false</bool>
+      </property>
+      <attribute name="verticalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="emptyState" native="true">
+      <layout class="QVBoxLayout" name="emptyLayout">
+       <property name="spacing">
+        <number>7</number>
+       </property>
+       <item alignment="Qt::AlignHCenter">
+        <widget class="QLabel" name="emptyIcon">
+         <property name="text">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="emptyHeading">
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Drop files here</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="emptyDescription">
+         <property name="text">
+          <string>Images · Audio · Video · Documents · Archives · Data</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item alignment="Qt::AlignHCenter">
+        <widget class="QPushButton" name="chooseButton">
+         <property name="minimumSize">
+          <size><width>128</width><height>30</height></size>
+         </property>
+         <property name="text">
+          <string>Choose files…</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="noticePanel" native="true">
+      <layout class="QVBoxLayout" name="noticeLayout">
+       <property name="leftMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item>
+        <layout class="QHBoxLayout" name="noticeRow" stretch="1,0,0">
+         <item>
+          <widget class="QLabel" name="noticeLabel">
+           <property name="text"><string notr="true"/></property>
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="detailsButton">
+           <property name="text"><string>Details</string></property>
+           <property name="checkable"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="dismissButton">
+           <property name="text"><string>Dismiss</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="issueDetails">
+         <property name="accessibleName"><string>Import details</string></property>
+         <property name="readOnly"><bool>true</bool></property>
+         <property name="undoRedoEnabled"><bool>false</bool></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="expansionHint" native="true">
+      <layout class="QHBoxLayout" name="expansionHintLayout" stretch="1,0,0">
+       <property name="leftMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item><widget class="QLabel" name="expansionHintLabel">
+        <property name="wordWrap"><bool>true</bool></property>
+        <property name="textFormat"><enum>Qt::PlainText</enum></property>
+       </widget></item>
+       <item><widget class="QPushButton" name="installSuggestedButton"/></item>
+       <item><widget class="QPushButton" name="dismissExpansionButton">
+        <property name="text"><string>Not now</string></property>
+       </widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="colorBar" native="true">
+      <layout class="QHBoxLayout" name="colorLayout" stretch="0,0,0,0,0,1,0">
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item><widget class="QLabel" name="exposureLabel"><property name="text"><string>HDR exposure</string></property><property name="buddy"><cstring>exposureBox</cstring></property></widget></item>
+       <item><widget class="QDoubleSpinBox" name="exposureBox">
+        <property name="suffix"><string notr="true"> EV</string></property>
+        <property name="decimals"><number>2</number></property>
+        <property name="minimum"><double>-10.000000000000000</double></property>
+        <property name="maximum"><double>10.000000000000000</double></property>
+        <property name="singleStep"><double>0.250000000000000</double></property>
+       </widget></item>
+       <item><widget class="QLabel" name="toneLabel"><property name="text"><string>Tone mapping</string></property><property name="buddy"><cstring>toneCombo</cstring></property></widget></item>
+       <item><widget class="QComboBox" name="toneCombo">
+        <item><property name="text"><string>Automatic</string></property></item>
+        <item><property name="text"><string>Clip</string></property></item>
+        <item><property name="text"><string notr="true">Reinhard</string></property></item>
+        <item><property name="text"><string>ACES approximation</string></property></item>
+       </widget></item>
+       <item><widget class="QLabel" name="lutLabel"><property name="text"><string notr="true">LUT</string></property><property name="buddy"><cstring>lutEdit</cstring></property></widget></item>
+       <item><widget class="QLineEdit" name="lutEdit">
+        <property name="placeholderText"><string>Optional color lookup table</string></property>
+        <property name="clearButtonEnabled"><bool>true</bool></property>
+       </widget></item>
+       <item><widget class="QPushButton" name="lutButton"><property name="text"><string>Choose LUT…</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="optionsBar" native="true">
+      <layout class="QHBoxLayout" name="advancedLayout">
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item><widget class="QLabel" name="rangeLabel"><property name="text"><string>PDF pages</string></property><property name="buddy"><cstring>pagesEdit</cstring></property></widget></item>
+       <item><widget class="QLineEdit" name="pagesEdit">
+        <property name="minimumWidth"><number>210</number></property>
+        <property name="placeholderText"><string>All pages, or 1, 3-5</string></property>
+        <property name="clearButtonEnabled"><bool>true</bool></property>
+        <property name="maxLength"><number>1024</number></property>
+       </widget></item>
+       <item><widget class="QLabel" name="dpiLabel"><property name="text"><string>Resolution</string></property><property name="buddy"><cstring>dpiBox</cstring></property></widget></item>
+       <item><widget class="QSpinBox" name="dpiBox">
+        <property name="suffix"><string notr="true"> DPI</string></property>
+        <property name="minimum"><number>36</number></property><property name="maximum"><number>600</number></property>
+        <property name="value"><number>150</number></property>
+       </widget></item>
+       <item><widget class="QLabel" name="tiffLabel"><property name="text"><string>TIFF page</string></property><property name="buddy"><cstring>tiffBox</cstring></property></widget></item>
+       <item><widget class="QSpinBox" name="tiffBox"><property name="minimum"><number>1</number></property><property name="maximum"><number>1024</number></property></widget></item>
+       <item><widget class="QLabel" name="profileLabel"><property name="text"><string>Color profile</string></property><property name="buddy"><cstring>profileCombo</cstring></property></widget></item>
+       <item><widget class="QComboBox" name="profileCombo">
+        <item><property name="text"><string>Preserve embedded profile</string></property></item>
+        <item><property name="text"><string notr="true">sRGB</string></property></item>
+        <item><property name="text"><string>Linear sRGB</string></property></item>
+        <item><property name="text"><string notr="true">Display P3</string></property></item>
+        <item><property name="text"><string notr="true">Adobe RGB</string></property></item>
+       </widget></item>
+       <item><widget class="QLabel" name="audioRateLabel"><property name="text"><string>Sample rate</string></property><property name="buddy"><cstring>audioRateCombo</cstring></property></widget></item>
+       <item><widget class="QComboBox" name="audioRateCombo">
+        <item><property name="text"><string>As source</string></property></item>
+       </widget></item>
+       <item><widget class="QLabel" name="audioBitsLabel"><property name="text"><string>Bit depth</string></property><property name="buddy"><cstring>audioBitsCombo</cstring></property></widget></item>
+       <item><widget class="QComboBox" name="audioBitsCombo">
+        <item><property name="text"><string>Automatic</string></property></item>
+       </widget></item>
+       <item><widget class="QLabel" name="trackLabel"><property name="text"><string>Text track</string></property><property name="buddy"><cstring>trackBox</cstring></property></widget></item>
+       <item><widget class="QSpinBox" name="trackBox"><property name="minimum"><number>1</number></property><property name="maximum"><number>64</number></property></widget></item>
+       <item><widget class="QLabel" name="vectorDpiLabel"><property name="text"><string>Raster resolution</string></property><property name="buddy"><cstring>vectorDpiBox</cstring></property></widget></item>
+       <item><widget class="QSpinBox" name="vectorDpiBox">
+        <property name="suffix"><string notr="true"> DPI</string></property>
+        <property name="minimum"><number>36</number></property><property name="maximum"><number>600</number></property>
+        <property name="value"><number>96</number></property></widget></item>
+       <item><widget class="QLabel" name="encodingLabel"><property name="text"><string>Text encoding</string></property><property name="buddy"><cstring>encodingCombo</cstring></property></widget></item>
+       <item><widget class="QComboBox" name="encodingCombo">
+        <item><property name="text"><string>Automatic</string></property></item>
+        <item><property name="text"><string notr="true">UTF-8</string></property></item>
+        <item><property name="text"><string notr="true">UTF-8 BOM</string></property></item>
+        <item><property name="text"><string notr="true">UTF-16 LE BOM</string></property></item>
+        <item><property name="text"><string notr="true">UTF-16 BE BOM</string></property></item>
+       </widget></item>
+       <item><widget class="QLabel" name="lineEndingLabel"><property name="text"><string>Line endings</string></property><property name="buddy"><cstring>lineEndingCombo</cstring></property></widget></item>
+       <item><widget class="QComboBox" name="lineEndingCombo">
+        <item><property name="text"><string>Automatic</string></property></item>
+        <item><property name="text"><string notr="true">LF (Unix)</string></property></item>
+        <item><property name="text"><string notr="true">CRLF (Windows)</string></property></item>
+       </widget></item>
+       <item><spacer name="optionsSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>1</height></size></property></spacer></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="outputLayout" stretch="0,0,0,1,0,0">
+      <property name="spacing"><number>8</number></property>
+      <item>
+       <widget class="QLabel" name="targetLabel">
+        <property name="text"><string>Convert to</string></property>
+        <property name="buddy"><cstring>targetCombo</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="targetCombo">
+        <property name="minimumSize"><size><width>100</width><height>27</height></size></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="folderLabel">
+        <property name="text"><string>Output folder</string></property>
+        <property name="margin"><number>3</number></property>
+        <property name="buddy"><cstring>folderEdit</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="folderEdit">
+        <property name="minimumSize"><size><width>130</width><height>27</height></size></property>
+        <property name="acceptDrops"><bool>false</bool></property>
+        <property name="placeholderText"><string>Choose or enter a folder</string></property>
+        <property name="clearButtonEnabled"><bool>true</bool></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="browseButton">
+        <property name="minimumSize"><size><width>80</width><height>28</height></size></property>
+        <property name="text"><string>Browse…</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="openButton">
+        <property name="minimumSize"><size><width>80</width><height>28</height></size></property>
+        <property name="text"><string>Open folder</string></property>
+        <property name="toolTip"><string>Open output folder</string></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QWidget" name="progressPanel" native="true">
+      <layout class="QHBoxLayout" name="progressLayout" stretch="0,1,0,0">
+       <property name="spacing"><number>12</number></property>
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item><widget class="QLabel" name="progressCount"/></item>
+       <item>
+        <widget class="QProgressBar" name="batchProgress">
+         <property name="accessibleName"><string>Batch progress</string></property>
+         <property name="minimumSize"><size><width>130</width><height>18</height></size></property>
+         <property name="textVisible"><bool>false</bool></property>
+         <property name="value"><number>0</number></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="progressPercent">
+         <property name="font"><font><bold>true</bold></font></property>
+         <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        </widget>
+       </item>
+       <item><widget class="QLabel" name="progressElapsed"/></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="runLayout" stretch="1,0,0">
+      <item>
+       <widget class="QLabel" name="planLabel">
+        <property name="text"><string notr="true"/></property>
+        <property name="wordWrap"><bool>true</bool></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="stopButton">
+        <property name="text"><string>Cancel</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="convertButton">
+        <property name="minimumSize"><size><width>125</width><height>32</height></size></property>
+        <property name="text"><string>Convert</string></property>
+        <property name="toolTip"><string>Convert checked files (Ctrl+Enter)</string></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <widget class="QMenu" name="fileMenu">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="addAction"/>
+    <addaction name="separator"/>
+    <addaction name="exitAction"/>
+   </widget>
+   <widget class="QMenu" name="editMenu">
+    <property name="title">
+     <string>&amp;Edit</string>
+    </property>
+    <addaction name="removeAction"/>
+    <addaction name="clearAction"/>
+   </widget>
+   <widget class="QMenu" name="settingsMenu">
+    <property name="title">
+     <string>&amp;Settings</string>
+    </property>
+    <widget class="QMenu" name="languageMenu">
+     <property name="title">
+      <string>&amp;Language</string>
+     </property>
+    </widget>
+    <addaction name="languageMenu"/>
+    <addaction name="officeAction"/>
+    <addaction name="studioAction"/>
+    <addaction name="separator"/>
+    <addaction name="aboutAction"/>
+    <addaction name="licensesAction"/>
+   </widget>
+   <addaction name="fileMenu"/>
+   <addaction name="editMenu"/>
+   <addaction name="expansionAction"/>
+   <addaction name="settingsMenu"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="aboutAction">
+   <property name="text"><string>About Proteus</string></property>
+   <property name="menuRole"><enum>QAction::MenuRole::AboutRole</enum></property>
+  </action>
+  <action name="licensesAction">
+   <property name="text"><string>Third-party licenses…</string></property>
+  </action>
+  <action name="expansionAction">
+   <property name="text"><string>E&amp;xpansions</string></property>
+   <property name="toolTip"><string>Manage offline expansions</string></property>
+  </action>
+  <action name="studioAction">
+   <property name="text"><string notr="true">Studio…</string></property>
+  </action>
+  <action name="officeAction">
+   <property name="text"><string>Office conversion…</string></property>
+  </action>
+  <action name="addAction">
+   <property name="text"><string>Add files…</string></property>
+   <property name="icon">
+    <iconset><normaloff>:/icons/add.svg</normaloff>:/icons/add.svg</iconset>
+   </property>
+   <property name="shortcut"><string notr="true">Ctrl+O</string></property>
+  </action>
+  <action name="removeAction">
+   <property name="text"><string>Remove checked</string></property>
+   <property name="toolTip"><string>Remove checked files from the queue. Files on disk are kept.</string></property>
+   <property name="icon">
+    <iconset><normaloff>:/icons/remove.svg</normaloff>:/icons/remove.svg</iconset>
+   </property>
+   <property name="shortcut"><string notr="true">Del</string></property>
+  </action>
+  <action name="clearAction">
+   <property name="text"><string>Clear list</string></property>
+   <property name="toolTip"><string>Clear the queue. Files on disk are kept.</string></property>
+   <property name="icon">
+    <iconset><normaloff>:/icons/clear.svg</normaloff>:/icons/clear.svg</iconset>
+   </property>
+  </action>
+  <action name="exitAction">
+   <property name="text">
+    <string>E&amp;xit</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::QuitRole</enum>
+   </property>
+  </action>
+ </widget>
+ <tabstops>
+  <tabstop>addButton</tabstop>
+  <tabstop>removeButton</tabstop>
+  <tabstop>clearButton</tabstop>
+  <tabstop>languageButton</tabstop>
+  <tabstop>fileView</tabstop>
+  <tabstop>targetCombo</tabstop>
+  <tabstop>folderEdit</tabstop>
+  <tabstop>browseButton</tabstop>
+  <tabstop>openButton</tabstop>
+  <tabstop>convertButton</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

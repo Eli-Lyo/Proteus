@@ -1,0 +1,38 @@
+scope	name	version	terms
+core	Qt runtime	6.12.1	LGPL-3.0-only
+core	Qt translations	6.12.1	BSD-3-Clause
+core	VC143 CRT	14.44.35211.0	See Microsoft Visual Studio redistribution terms
+core	libheif	1.23.7	LGPL-3.0-only
+core	libaom	3.15.3	BSD-2-Clause
+core	libjxl	0.13.0	BSD-3-Clause
+both	Brotli	1.2.1	MIT
+core	Highway	1.2.0	BSD-3-Clause
+core	skcms	96d9171	BSD-3-Clause
+core	libyaml	0.2.7	MIT
+core	toml++	3.4.0	MIT
+both	miniz	3.1.2	MIT
+core	libarchive	3.8.12	See libarchive-COPYING.txt
+core	liblzma	5.8.5	0BSD
+both	zlib	1.4	Zlib
+core	PDFium	chromium/8230	See tools/pdf/LICENSE and tools/pdf/licenses/
+both	FFmpeg	9.1	GPL-3.0-or-later
+both	LAME	4.1-1	See lame-LICENSE.txt and lame-COPYING.txt
+both	mpg123	1.34.1-1	LGPL-2.1-only
+both	libogg	1.3.6-1	BSD-3-Clause
+both	libvorbis	1.3.7-3	BSD-3-Clause
+both	Opus	1.6.1-2	BSD-3-Clause
+both	libvpx	1.17.0-1	See libvpx-LICENSE.txt and libvpx-PATENTS.txt
+both	dav1d	1.5.5-1	BSD-2-Clause
+both	zlib MSYS2	1.4-3	Zlib
+both	GNU libiconv	1.17	LGPL-2.1-or-later
+both	MinGW-w64	rt_v13 (13.x)	See MinGW-w64-COPYING.txt and MinGW-w64-runtime-COPYING.txt
+both	winpthreads	0.5.0	See winpthreads-COPYING.txt
+both	GCC runtimes	15.2.0	See GCC-COPYING3.txt and GCC-COPYING.RUNTIME.txt
+studio	libaom MSYS2	3.15.3-1	BSD-2-Clause
+studio	libwebp	1.6.0-1	BSD-3-Clause
+studio	LibRaw	0.22.3	LGPL-2.1-only
+studio	libjpeg-turbo	3.2.0	See libjpeg-turbo-LICENSE.txt
+studio	TinyEXR	1.0.13	BSD-3-Clause
+studio	OpenJPEG	2.5.4	BSD-2-Clause
+studio	LibTIFF	4.7.2	libtiff
+studio	WOFF2	116d85cea28f27754acda0d0469ff8c0cc92e593	MIT

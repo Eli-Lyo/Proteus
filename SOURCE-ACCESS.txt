@@ -1,0 +1,26 @@
+Proteus 0.1.0-rc.7 for Windows x64 | Studio 1.2.0
+Original creator Eli-Lyo (https://github.com/Eli-Lyo)
+https://github.com/Eli-Lyo/Proteus/releases/tag/v0.1.0-rc.7
+
+Look next to the portable ZIP and Studio package for BOTH of these files.
+  Proteus-v0.1.0-rc.7-source.zip
+  Proteus-v0.1.0-rc.7-cached-sources.zip
+
+Verify them against SHA256SUMS.txt. The first contains the project, build
+recipes, patches made by those recipes, installer and tests. Read docs/BUILD.md.
+Extract the second archive separately. Copy its codec-cache and tool-cache
+directories into the project's build directory. SOURCES.tsv identifies each
+input by SHA-256, recipe and URL. The distribution subfolder holds extra
+sources for Qt, media packages and runtime review. See runtime-patches.tsv,
+media-links.tsv, runtime-files.tsv and ffmpeg-*-options.txt alongside the ZIP.
+Build tools and some external SDKs require separate installation or download.
+See docs/RC7-REVIEW.zh-CN.md for details and limits of these checks.
+
+For a network release, offer equivalent source access at no extra charge
+alongside the binary download. Keep these instructions accurate and maintain
+access. Resolve outstanding coverage and licensing issues before publishing.
+The core office worker and filter mappings are included in the Proteus source ZIP. No office suite is included.
+
+Proteus is free of charge from the official project. Commercial use and
+redistribution are allowed under GPL version 3 only for the Proteus code.
+See LICENSE, AUTHORS.md and THIRD_PARTY_NOTICES.md for the applicable terms.

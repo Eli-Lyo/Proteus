@@ -1,0 +1,8 @@
+Engineer Vector Graphics 1.0
+The worker uses Qt Core, Qt Gui and Qt SVG from the host deployment. Qt is
+dynamically linked. The raster writers use the same Qt plugins as the host.
+See https://www.qt.io/licensing/ and https://www.qt.io/download/sourcetalk.
+
+The static path readers for EPS, EMF and WMF are project code. No PostScript
+interpreter or external document delegate is included. Unsupported commands,
+raster operations and external resources are rejected.

@@ -1,0 +1,46 @@
+# CMake and Qt Creator
+/build*/
+/logs/
+/out/
+/dist/
+/CMakeUserPresets.json
+/.qtcreator/
+*.user
+*.user.*
+*.qm
+compile_commands.json
+
+# Local editor and build environment
+/.vs/
+/.vscode/
+/.cache/
+*.local.ps1
+*.log
+*.dmp
+/PROJECT_HANDOFF.md
+*.private.*
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*
+*.prex
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.obj
+*.zip
+~$*
+
+# Local dependencies, fixtures and application data
+/vcpkg_installed/
+/tests/fixtures/private/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+Thumbs.db
+Desktop.ini
+__pycache__/

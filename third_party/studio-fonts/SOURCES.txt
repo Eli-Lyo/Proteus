@@ -1,0 +1,10 @@
+Studio font worker for Windows x64
+
+WOFF2 reference decoder from Google, MIT license.
+https://github.com/google/woff2/tree/116d85cea28f27754acda0d0469ff8c0cc92e593
+Archive checksum pinned in tools/fonts/Prepare.cmake.
+
+Brotli encoder 1.2.1 from https://github.com/google/brotli, MIT license.
+The application supplies brotlidec and brotlicommon.
+miniz 3.1.2 from https://github.com/richgel999/miniz, MIT license.
+The main application also supplies Qt 6 Core.

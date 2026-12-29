@@ -1,0 +1,68 @@
+name: Windows build and tests
+
+# Run manually from a trusted branch. To check a PR, supply its reviewed head SHA.
+"on":
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: 'Full commit or PR head SHA (leave empty for the selected branch or tag)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      QT_VERSION: '6.12.1'
+    steps:
+      - name: Validate the selected revision
+        env:
+          REVISION: ${{ inputs.commit || github.sha }}
+        run: |
+          if ($env:REVISION -notmatch '\A[0-9a-f]{40}\z') {
+            throw 'Use a full 40-character commit SHA.'
+          }
+          Write-Host "Testing commit $env:REVISION"
+
+      - name: Check out the selected commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          persist-credentials: false
+
+      - name: Install Qt for MSVC x64
+        working-directory: ${{ runner.temp }}
+        run: |
+          $venv = Join-Path $env:RUNNER_TEMP 'aqt-env'
+          python -I -m venv $venv
+          if ($LASTEXITCODE) { throw 'Failed to create a Python environment for aqt.' }
+          $python = Join-Path $venv 'Scripts\python.exe'
+          & $python -I -m pip install --disable-pip-version-check 'aqtinstall==3.3.0'
+          if ($LASTEXITCODE) { throw 'Failed to install aqt.' }
+
+          $dest = Join-Path $env:RUNNER_TEMP 'Qt'
+          & $python -I -m aqt install-qt windows desktop $env:QT_VERSION win64_msvc2022_64 --outputdir $dest --modules qtimageformats
+          if ($LASTEXITCODE) { throw "Failed to install Qt $env:QT_VERSION and qtimageformats." }
+          $kit = Join-Path $dest "$env:QT_VERSION\msvc2022_64"
+          foreach ($file in 'bin\windeployqt.exe', 'plugins\imageformats\qwebp.dll',
+                           'translations\qtbase_zh_CN.qm', 'translations\qtbase_zh_TW.qm') {
+            if (!(Test-Path -LiteralPath (Join-Path $kit $file))) { throw "Qt kit is missing $file." }
+          }
+          "Qt6_ROOT=$kit" >> $env:GITHUB_ENV
+
+      - name: Build Release and run CTest
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -version '[17.0,18.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'Visual Studio 2022 C++ workload not found.' }
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          # The Windows image provides CMake, Ninja and Git for Windows.
+          Get-Command cl.exe, cmake.exe, ninja.exe, git.exe -CommandType Application -ErrorAction Stop
+          & .\tools\Build.ps1 -Configuration Release

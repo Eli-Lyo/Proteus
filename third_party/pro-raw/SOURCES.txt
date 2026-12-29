@@ -1,0 +1,30 @@
+Pro Imaging 1.0.1 - photographic input and DNG output for Windows x64
+
+libraw.dll is built from the unmodified upstream source releases below. The
+CMake recipe is in cmake/BuildProRaw.cmake in the converter's source tree.
+Only the separate Pro Imaging worker uses this library. When substituting
+an ABI-compatible DLL, regenerate the package receipt and rebuild the app
+as described in README.md. This configuration uses LibRaw's own
+RAW processing, with JPEG decoding and zlib inflation enabled. It does not
+include external RawSpeed, Adobe DNG SDK or GoPro decoder packages.
+
+LibRaw 0.22.3
+https://www.libraw.org/
+https://codeload.github.com/LibRaw/LibRaw/tar.gz/refs/tags/0.22.3
+SHA-256 7edf96c5b70cff88980a02ab0fc8af125cb6a4a377985573c654439d9d02355c
+See LibRaw-COPYRIGHT.txt, LibRaw-LICENSE.LGPL.txt, LibRaw-LICENSE.CDDL.txt
+and LibRaw-supplemental.txt.
+
+libjpeg-turbo 3.2.0
+https://libjpeg-turbo.org/
+https://codeload.github.com/libjpeg-turbo/libjpeg-turbo/tar.gz/refs/tags/3.2.0
+SHA-256 980dd81f425082aa6d7c9e47fef27554ce7a9ffc8e2f6e863b97d263c5c50858
+This software is based in part on the work of the Independent JPEG Group.
+The Pro Imaging worker also uses this codec for lossless DNG compression.
+See libjpeg-turbo-LICENSE.txt and libjpeg-turbo-README.ijg.txt.
+
+zlib 1.4
+https://zlib.net/
+https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.4
+SHA-256 4331355048e286908260fdbeaa0b8cf75ceaf2907c75855a093a6487c7032aaa
+See zlib-LICENSE.txt.

@@ -1,0 +1,11 @@
+Checks: >
+  -*,
+  bugprone-use-after-move,
+  bugprone-branch-clone,
+  bugprone-suspicious-semicolon,
+  bugprone-unused-return-value,
+  modernize-use-nullptr,
+  performance-for-range-copy,
+  performance-unnecessary-copy-initialization,
+  readability-redundant-member-init
+HeaderFilterRegex: '.*[/\\](src|tests)[/\\].*'

@@ -1,0 +1,11 @@
+target_sources(engineer_import PRIVATE src/engines/color/Color.cpp src/engines/color/Color.h)
+target_include_directories(engineer_import PRIVATE "${PROJECT_SOURCE_DIR}/tools")
+add_executable(engineer_color EXCLUDE_FROM_ALL tools/color/Main.cpp tools/color/Lut.cpp tools/color/Lut.h tools/color/Protocol.h)
+set_target_properties(engineer_color PROPERTIES AUTOMOC OFF AUTOUIC OFF
+    RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/studio/color/$<CONFIG>")
+target_link_libraries(engineer_color PRIVATE engineer_image Qt6::Gui)
+if(MSVC)
+    target_link_options(engineer_color PRIVATE /Brepro)
+endif()
+set(studio_color_files "$<TARGET_FILE:engineer_color>")
+set(studio_color_notices "${PROJECT_SOURCE_DIR}/third_party/studio-color")

@@ -1,0 +1,131 @@
+FFmpeg shared runtime for Windows x64
+=====================================
+
+The converter uses FFmpeg for media inspection and transcoding.
+The local FFmpeg build enables --enable-gpl, --enable-version3 and --enable-shared.
+The files in this directory retain the original notices supplied with the
+listed packages or published in the upstream repositories.
+
+FFmpeg 9.1
+----------
+Upstream source  https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+SHA-256           1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+Signature        https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz.asc
+Release key      https://ffmpeg.org/ffmpeg-devel.asc
+Fingerprint      FCF986EA15E6E293A5644F10B4322F04D67658D8
+Notices          FFmpeg-LICENSE.md and FFmpeg-COPYING.*.txt from that archive
+
+MSYS2 MinGW x64 libraries
+-------------------------
+Each version includes the MSYS2 package revision. The package hash covers
+the binary package used for the build. The source package links identify
+the corresponding MSYS2 recipes and source material.
+
+This build uses LAME (https://lame.sourceforge.io/) for MP3 encoding.
+mpg123 is Copyright (c) 1995-2020 by Michael Hipp and others, free software
+under the terms of the LGPL v2.1.
+
+lame 4.1-1
+Upstream         https://downloads.sourceforge.net/lame/lame-4.1.tar.gz
+Source package   https://repo.msys2.org/mingw/sources/mingw-w64-lame-4.1-1.src.tar.zst
+Binary package   https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-lame-4.1-1-any.pkg.tar.zst
+SHA-256          b64c390c88d0d000970ba9380ee2ef2257b73b1de11690f7a2f0e5e88ca36e29
+Notice           lame-COPYING.txt
+Original         lame-4.1/COPYING in lame-4.1.tar.gz
+Notice           lame-LICENSE.txt
+Original         lame-4.1/LICENSE in lame-4.1.tar.gz
+Source SHA-256   9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
+
+mpg123 1.34.1-1
+Upstream         https://www.mpg123.com/
+Source package   https://repo.msys2.org/mingw/sources/mingw-w64-mpg123-1.34.1-1.src.tar.zst
+Binary package   https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-mpg123-1.34.1-1-any.pkg.tar.zst
+SHA-256          f9f725656a2557a186255f2143979990d210425d46eba06fd8593004a13e82fe
+Notice           mpg123-COPYING.txt
+Original         mingw64/share/licenses/mpg123/COPYING
+
+libogg 1.3.6-1
+Upstream         https://downloads.xiph.org/releases/ogg/libogg-1.3.6.tar.gz
+Source package   https://repo.msys2.org/mingw/sources/mingw-w64-libogg-1.3.6-1.src.tar.zst
+Binary package   https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libogg-1.3.6-1-any.pkg.tar.zst
+SHA-256          7ef9ec16403e1489a37c3a5ce58b083408ba694c6882e673639e2250df98bb8b
+Notice           libogg-COPYING.txt
+Original         mingw64/share/licenses/libogg/COPYING
+
+libvorbis 1.3.7-3
+Upstream         https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.gz
+Source package   https://repo.msys2.org/mingw/sources/mingw-w64-libvorbis-1.3.7-3.src.tar.zst
+Binary package   https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libvorbis-1.3.7-3-any.pkg.tar.zst
+SHA-256          3d68dc3ccb32f0ea230a4bbc19c8fd440893058437c49864c4e26b12d6cb078a
+Notice           libvorbis-COPYING.txt
+Original         https://raw.githubusercontent.com/xiph/vorbis/v1.3.7/COPYING
+
+libvpx 1.17.0-1
+Upstream         https://github.com/webmproject/libvpx/tree/v1.17.0
+Source package   https://repo.msys2.org/mingw/sources/mingw-w64-libvpx-1.17.0-1.src.tar.zst
+Binary package   https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libvpx-1.17.0-1-any.pkg.tar.zst
+SHA-256          59801c4a1a8cc76211a16f355121632ebc52e2f7eefb592e9b6885d81833e476
+Notice           libvpx-AUTHORS.txt
+Original         https://raw.githubusercontent.com/webmproject/libvpx/v1.17.0/AUTHORS
+Notice           libvpx-LICENSE.txt
+Original         https://raw.githubusercontent.com/webmproject/libvpx/v1.17.0/LICENSE
+Notice           libvpx-PATENTS.txt
+Original         https://raw.githubusercontent.com/webmproject/libvpx/v1.17.0/PATENTS
+
+opus 1.6.1-2
+Upstream         https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+Source package   https://repo.msys2.org/mingw/sources/mingw-w64-opus-1.6.1-2.src.tar.zst
+Binary package   https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-opus-1.6.1-2-any.pkg.tar.zst
+SHA-256          fae981c518ed1ff2c5264eb5a0d590ec1d2ebb222defb2253ca85b2154fd8c04
+Notice           opus-COPYING.txt
+Original         mingw64/share/licenses/opus/COPYING
+
+dav1d 1.5.5-1
+Upstream         https://downloads.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz
+Source package   https://repo.msys2.org/mingw/sources/mingw-w64-dav1d-1.5.5-1.src.tar.zst
+Binary package   https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-dav1d-1.5.5-1-any.pkg.tar.zst
+SHA-256          b0927f93430f792d9e53c1748023f238928ab01d7c16f20bc8026cad4d295bc4
+Notice           dav1d-COPYING.txt
+Original         mingw64/share/licenses/dav1d/COPYING
+Notice           dav1d-PATENTS.txt
+Original         mingw64/share/licenses/dav1d/PATENTS
+
+zlib 1.4-3
+Upstream         https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.xz
+Source package   https://repo.msys2.org/mingw/sources/mingw-w64-zlib-1.4-3.src.tar.zst
+Binary package   https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-zlib-1.4-3-any.pkg.tar.zst
+SHA-256          5b9d8501886814d21a621635c28855737218c21dac97701a71b66e4ae8cd5e7e
+Notice           zlib-LICENSE.txt
+Original         mingw64/share/licenses/zlib/LICENSE
+
+GNU libiconv 1.17
+-----------------
+Upstream source  https://ftp.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz
+Build origin     Compiled from source by cmake/BuildMediaIconv.cmake for both engines.
+Patches          MinGW-Builds b1b3c822d3d8c83cba222f98b078d1921584b731
+                 See third_party/redistribution/MediaPatches.tsv in the Proteus source.
+Notices          libiconv-COPYING.txt and libiconv-COPYING.LIB.txt
+Originals        libiconv-1.17/COPYING and libiconv-1.17/COPYING.LIB
+Related text     FFmpeg-COPYING.LGPLv2.1.txt
+
+Windows runtime
+---------------
+MinGW-w64 13.0.0, winpthreads 0.5.0 and GCC 15.2.0 runtime notices
+MinGW-Builds x86_64 win32-seh-msvcrt rt_v13 rev1
+Upstream         https://www.mingw-w64.org/
+Sources          https://github.com/mingw-w64/mingw-w64/tree/v13.0.0
+                 https://ftp.gnu.org/gnu/gcc/gcc-15.2.0/gcc-15.2.0.tar.xz
+Toolchain        https://github.com/niXman/mingw-builds-binaries/releases/tag/15.2.0-rt_v13-rev1
+Archive          x86_64-15.2.0-release-win32-seh-msvcrt-rt_v13-rev1.7z
+libwinpthread.a SHA-256
+                 39e7a2e2c153c494b2a036e19d1930007cb13f19bacb12afd0499e24030136e1
+Notices copied from the installed toolchain
+                 licenses/winpthreads/COPYING
+                 licenses/mingw-w64/COPYING.MinGW-w64.txt
+                 licenses/mingw-w64/COPYING.MinGW-w64-runtime.txt
+                 licenses/gcc/COPYING.RUNTIME
+                 licenses/gcc/COPYING3
+
+Proteus RC7 by Eli-Lyo. Both builds use the codec allowlist in
+cmake/MediaCodecs.cmake. Media Foundation and hardware acceleration are
+disabled. Neither build enables AVC, HEVC or AAC encoding or decoding.

@@ -1,0 +1,20 @@
+Engineer Archive for Windows x64
+
+The archive helper uses an independent libarchive DLL with deflate and LZMA.
+The exact release archive SHA-256 values and build options are recorded in
+tools/archive/Build.cmake. Source releases:
+
+libarchive 3.8.12
+https://github.com/libarchive/libarchive/releases/download/v3.8.12/libarchive-3.8.12.tar.gz
+See libarchive-COPYING.txt.
+
+XZ Utils 5.8.5 (liblzma only)
+https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.gz
+See xz-COPYING.txt and xz-0BSD.txt.
+
+zlib 1.4
+https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.4
+See zlib-LICENSE.txt.
+
+RAR and RAR5 are supported for reading by libarchive. No UnRAR or other
+external extractor is bundled or invoked.

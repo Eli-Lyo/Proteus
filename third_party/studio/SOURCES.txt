@@ -1,0 +1,19 @@
+Engineer Pro Imaging 2.0 – additional static codec sources
+
+TinyEXR 1.0.13
+https://github.com/syoyo/tinyexr/tree/v1.0.13
+See TinyEXR.txt, including the OpenEXR notice.
+
+OpenJPEG 2.5.4
+https://github.com/uclouvain/openjpeg/tree/v2.5.4
+See OpenJPEG.txt.
+
+LibTIFF 4.7.2
+https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz
+See LibTIFF.txt.
+
+Zlib 1.4 is used by both TinyEXR and LibTIFF.
+https://github.com/madler/zlib/tree/v1.4
+See ../zlib-LICENSE.txt.
+
+Source archive hashes and build options are pinned in cmake/Studio.cmake.

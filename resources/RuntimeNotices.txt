@@ -1,0 +1,31 @@
+Proteus | Windows x64 runtime
+
+Proteus was originally created by Eli-Lyo (https://github.com/Eli-Lyo).
+Official releases, expansions and updates will always be free of charge.
+Commercial use is permitted. See AUTHORS.md for attribution and source terms.
+See SOURCE-ACCESS.txt for the two matching source archives.
+See AUTHORS.md for GPL section 7 attribution and origin terms on marked files.
+
+Original Proteus code is distributed under the GNU General Public License,
+version 3 only (GPL-3.0-only), without warranty. See LICENSE in the root of
+the portable package. Third-party components retain their own terms.
+See THIRD_PARTY_NOTICES.md and docs/REDISTRIBUTION.md for source information.
+The matching source and cached-sources ZIPs are separate developer downloads.
+For authors and source package details see third_party/redistribution/ and
+docs/RC1-DEPENDENCIES.md.
+
+The executable uses the shared Qt 6.12.1 libraries, plugins and translations.
+Copyright (C) The Qt Company Ltd. and other contributors.
+The Qt modules remain replaceable as DLLs. See notices/qt for LGPLv3, GPLv3 and
+module-level inventories supplied with the Qt SDK. The inventories also list SDK
+tools not included in this application. Qt source archives are available at
+https://download.qt.io/archive/qt/6.12/6.12.1/submodules/
+
+The portable package includes the x64 Microsoft Visual C++ 2022 runtime files
+msvcp140.dll, msvcp140_1.dll, msvcp140_2.dll, vcruntime140.dll and vcruntime140_1.dll.
+Copyright Microsoft Corporation.
+
+See notices/data for libyaml and toml++ and the other notices in this directory
+for image codecs. FFmpeg, PDFium and archive notices are under tools/.
+Studio is optional and has separate notices. Built-in Office conversion uses
+compatible desktop applications provided by the user.
