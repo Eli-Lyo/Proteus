@@ -16,7 +16,7 @@
   </property>
   <property name="windowIcon">
    <iconset>
-    <normaloff>:/icons/files.svg</normaloff>:/icons/files.svg</iconset>
+    <normaloff>:/icons/proteus.ico</normaloff>:/icons/proteus.ico</iconset>
   </property>
   <widget class="QWidget" name="centralWidget">
    <layout class="QVBoxLayout" name="mainLayout" stretch="0,0,1,0,0,0,0">

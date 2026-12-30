@@ -130,6 +130,12 @@ set_property(SOURCE src/ui/windows/MainWindow.cpp APPEND PROPERTY
 qt_add_executable(engineer_app WIN32 src/app/main.cpp)
 set_target_properties(engineer_app PROPERTIES OUTPUT_NAME "${PROJECT_NAME}")
 proteus_version_info(engineer_app "${PROJECT_NAME}" "File Converter" "${PROTEUS_VERSION}")
+if(WIN32)
+    target_sources(engineer_app PRIVATE resources/Proteus.rc)
+    set_source_files_properties(resources/Proteus.rc PROPERTIES
+        INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/resources"
+        OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/resources/icons/proteus.ico")
+endif()
 add_dependencies(engineer_app engineer_codec_runtime engineer_tools)
 engineer_group_autogen(engineer_core engineer_image engineer_import engineer_ui engineer_app)
 target_link_libraries(engineer_app PRIVATE engineer_ui)
@@ -176,7 +182,7 @@ qt_add_resources(engineer_ui icons
     BASE resources
     FILES
         resources/icons/images.svg
-        resources/icons/files.svg
+        resources/icons/proteus.ico
         resources/icons/language.svg
         resources/icons/add.svg
         resources/icons/remove.svg

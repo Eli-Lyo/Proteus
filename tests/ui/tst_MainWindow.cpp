@@ -6,6 +6,7 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QFile>
+#include <QIcon>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -51,6 +52,9 @@ void MainWindowTest::firstLaunch()
     QCOMPARE(languages.currentId(), u"en"_s);
     QVERIFY(languages.warning().isEmpty());
     QCOMPARE(window.windowTitle(), u"Proteus"_s);
+    const auto logo = window.windowIcon();
+    for (int side : { 16, 32, 48, 256 })
+        QVERIFY(logo.availableSizes().contains(QSize(side, side)));
     const auto labels = window.statusBar()->findChildren<QLabel *>();
     QVERIFY(std::any_of(labels.cbegin(), labels.cend(), [](auto *label) {
         return label->text() == QStringLiteral("v" EXPECTED_VERSION);
@@ -64,6 +68,8 @@ void MainWindowTest::firstLaunch()
     QCOMPARE(title->text(), u"File converter"_s);
     QVERIFY(image->isVisible());
     QVERIFY(!image->pixmap().isNull());
+    QCOMPARE(image->pixmap().toImage(),
+             logo.pixmap(QSize(72, 72), window.devicePixelRatioF()).toImage());
     QVERIFY(!button->icon().pixmap(button->iconSize()).isNull());
     QCOMPARE(button->text(), u"English"_s);
     QCOMPARE(view->model()->rowCount(), 0);
@@ -142,6 +148,9 @@ void MainWindowTest::switchLanguages()
         auto *box = window.findChild<QMessageBox *>("aboutProteus");
         QVERIFY(box && box->isVisible());
         QCOMPARE(box->windowTitle(), about->text());
+        QVERIFY(!box->iconPixmap().isNull());
+        QCOMPARE(box->iconPixmap().toImage(),
+                 window.windowIcon().pixmap(QSize(64, 64), window.devicePixelRatioF()).toImage());
         QVERIFY(box->text().contains(QStringLiteral("v" EXPECTED_VERSION)));
         QVERIFY(box->text().contains(u"href=\"https://github.com/Eli-Lyo\">Eli-Lyo</a>"_s));
         QVERIFY(box->informativeText().contains(expected(

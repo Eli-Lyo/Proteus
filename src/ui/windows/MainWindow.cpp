@@ -149,6 +149,7 @@ void MainWindow::showAbout()
     box->setAttribute(Qt::WA_DeleteOnClose);
     box->setOption(QMessageBox::Option::DontUseNativeDialog);
     box->setWindowTitle(tr("About Proteus"));
+    box->setIconPixmap(windowIcon().pixmap(QSize(64, 64), devicePixelRatioF()));
     box->setTextFormat(Qt::RichText);
     box->setTextInteractionFlags(Qt::TextBrowserInteraction);
     const auto profile = QStringLiteral("<a href=\"https://github.com/Eli-Lyo\">Eli-Lyo</a>");
@@ -754,8 +755,7 @@ bool MainWindow::event(QEvent *event)
 
 void MainWindow::updateEmptyIcon()
 {
-    const QIcon icon(QStringLiteral(":/icons/files.svg"));
-    m_ui->emptyIcon->setPixmap(icon.pixmap(QSize(72, 72), devicePixelRatioF()));
+    m_ui->emptyIcon->setPixmap(windowIcon().pixmap(QSize(72, 72), devicePixelRatioF()));
 }
 
 void MainWindow::changeEvent(QEvent *event)

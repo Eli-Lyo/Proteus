@@ -2,6 +2,7 @@
 *.cpp text eol=lf
 *.h text eol=lf
 *.ui text eol=lf
+*.rc text eol=lf
 *.ts text eol=lf
 *.svg text eol=lf
 *.jxl binary
@@ -10,6 +11,7 @@
 *.odp binary
 *.docx binary
 *.png binary
+*.ico binary
 *.md text eol=lf
 *.txt text eol=lf
 *.yml text eol=lf

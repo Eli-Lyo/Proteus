@@ -6,6 +6,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QIcon>
 #include <QImageReader>
 #include <QScreen>
 #include <QSettings>
@@ -19,6 +20,8 @@ namespace {
 // Exercise the packaged Qt plugins and embedded catalogs without opening a user file.
 int portableCheck(MainWindow &window, LanguageManager &languages, const QTemporaryDir &profile)
 {
+    if (QGuiApplication::windowIcon().pixmap(32, 32).isNull())
+        return 24;
     for (const auto &id : LanguageManager::languageIds()) {
         languages.setLanguage(id);
         if (languages.currentId() != id || !languages.warning().isEmpty())
@@ -72,6 +75,7 @@ int main(int argc, char *argv[])
     QSettings settings(path, QSettings::IniFormat);
     LanguageManager languages(settings);
     MainWindow window(languages, settings);
+    QGuiApplication::setWindowIcon(window.windowIcon());
     window.resize(window.size().boundedTo(window.screen()->availableSize() * 0.9));
     if (testProfile) {
         window.setAttribute(Qt::WA_DontShowOnScreen);

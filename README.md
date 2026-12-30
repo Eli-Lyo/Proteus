@@ -1,4 +1,7 @@
-# Proteus
+<h1 align="center">
+  <img src="resources/icons/proteus.png" width="104" height="104" alt="Proteus logo"><br>
+  Proteus
+</h1>
 
 **Windows x64 · v0.1.0-rc.7** · English · [简体中文](README.zh-CN.md)
 
